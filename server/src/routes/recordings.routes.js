@@ -1,0 +1,10 @@
+import { Router } from "express";
+import multer from "multer";
+import fs from "node:fs";
+import { env } from "../config/env.js";
+import { optionalAuth, requireAuth } from "../middleware/auth.js";
+import { createRecording, getOne, listMine, listPublic, remove } from "../controllers/recordings.controller.js";
+const dir = env().uploadDir; fs.mkdirSync(dir, { recursive: true });
+const upload = multer({ dest: dir, limits: { fileSize: 25 * 1024 * 1024 }, fileFilter: (_, file, cb) => cb(null, file.mimetype.startsWith("audio/")) });
+export const recordingsRouter = Router();
+recordingsRouter.get("/", listPublic); recordingsRouter.get("/me", requireAuth, listMine); recordingsRouter.get("/:id", optionalAuth, getOne); recordingsRouter.post("/", requireAuth, upload.single("audio"), createRecording); recordingsRouter.delete("/:id", requireAuth, remove);

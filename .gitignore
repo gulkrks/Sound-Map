@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+node_modules/
+server/uploads/
+.gradle/
+.kotlin/
+build/
+.idea/
+local.properties
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.docx
+.soundmap-report-source.md
+.build_soundmap_report.py

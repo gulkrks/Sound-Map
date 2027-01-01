@@ -1,0 +1,2 @@
+ALTER TABLE recordings ADD COLUMN IF NOT EXISTS intensity REAL;
+ALTER TABLE recordings ADD COLUMN IF NOT EXISTS waveform JSONB NOT NULL DEFAULT '[]'::jsonb;
